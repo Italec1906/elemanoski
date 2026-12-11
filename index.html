@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura a Mano | Experiencias Culturales y Formación Artística</title>
+    <!-- Tipografía editorial y moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Librería de Iconos (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Hoja de estilos externa -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- =========================================
+         BARRA DE NAVEGACIÓN + ALERTA OPERATIVA DE SEDES
+    ========================================= -->
+    <div class="operational-banner" id="opBanner">
+        <div class="container op-banner-inner">
+            <div class="op-status">
+                <span class="pulse-dot"></span>
+                <strong>Estado de Sedes Hoy:</strong> Sede Barranco reprogramada a 19:00 hrs por mantenimiento operativo. Sedes Centro y Miraflores operando normal.
+            </div>
+            <button class="op-close" id="closeBanner" aria-label="Cerrar aviso"><i class="ph-bold ph-x"></i></button>
+        </div>
+    </div>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="ph-bold ph-paint-brush-broad"></i></div>
+                Cultura a Mano
+            </a>
+
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#pantalla-1">1. Reglas y Cupos</a></li>
+                    <li><a href="#pantalla-2">2. Poco Tiempo</a></li>
+                    <li><a href="#pantalla-3">3. Registro Transparente</a></li>
+                    <li><a href="#pantalla-3" class="btn btn-white-accent btn-nav">Reservar Cupo</a></li>
+                </ul>
+            </nav>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- =========================================
+         PANTALLA 1: USUARIOS QUE NO LEEN TEXTOS LARGOS
+         (Evita llegar y descubrir restricciones de edad, cupos o cambios de sede)
+    ========================================= -->
+    <section class="hero" id="pantalla-1">
+        <div class="container">
+            <div class="screen-header-left">
+                <span class="badge badge-accent-white">
+                    <i class="ph-fill ph-eye"></i> Pantalla 1 · Cero Sorpresas al Llegar
+                </span>
+                <h1>Las reglas de cada actividad <span>visibles en 3 segundos</span>, sin leer párrafos.</h1>
+                <p class="hero-subtitle">
+                    Antes de salir de casa, verifica al instante si admiten menores, cuántos cupos quedan y si la sede tuvo cambios operativos hoy.
+                </p>
+            </div>
+
+            <!-- FUNCIONALIDAD 1.1: VERIFICADOR RÁPIDO DE PERFIL (¿CON QUIÉN VAS?) -->
+            <div class="quick-checker-bar">
+                <div class="checker-label">
+                    <i class="ph-bold ph-users-three"></i>
+                    <span><strong>Filtro Anti-Sorpresas:</strong> ¿Con quién planeas asistir?</span>
+                </div>
+                <div class="checker-buttons" id="audienceFilter">
+                    <button class="filter-chip active" data-audience="all">
+                        <i class="ph-bold ph-squares-four"></i> Ver todas
+                    </button>
+                    <button class="filter-chip" data-audience="menores">
+                        <i class="ph-bold ph-baby"></i> Voy con menores de edad
+                    </button>
+                    <button class="filter-chip" data-audience="adultos">
+                        <i class="ph-bold ph-identification-card"></i> Solo adultos (+18)
+                    </button>
+                </div>
+            </div>
+
+            <!-- GRID DE ACTIVIDADES CON SEÑALÉTICA VISUAL (FUNCIONALIDADES 1.2 Y 1.3) -->
+            <div class="cards-grid" id="screen1Grid">
+
+                <!-- Actividad 1: Solo +18 -->
+                <article class="exp-card" data-audience="adultos" data-id="ceramica">
+                    <div>
+                        <!-- FUNCIONALIDAD 1.2: ETIQUETAS VISUALES DE INGRESO Y ESTADO DE SEDE -->
+                        <div class="badges-row">
+                            <span class="badge badge-dark"><i class="ph-bold ph-prohibit"></i> Solo +18 años</span>
+                            <span class="badge badge-time"><i class="ph-fill ph-check-circle"></i> Sede Confirmada</span>
+                        </div>
+
+                        <h3>Cerámica al Torno y Esmaltado</h3>
+
+                        <!-- Matriz Visual de Datos Clave (sin párrafos) -->
+                        <div class="visual-specs-grid">
+                            <div class="spec-box">
+                                <i class="ph-bold ph-clock"></i>
+                                <div>
+                                    <small>Horario y Duración</small>
+                                    <strong>Sáb 16:00 · 90 min</strong>
+                                </div>
+                            </div>
+                            <div class="spec-box">
+                                <i class="ph-bold ph-users"></i>
+                                <div>
+                                    <small>Cupos en vivo</small>
+                                    <strong>3 de 12 libres</strong>
+                                </div>
+                            </div>
+                            <div class="spec-box">
+                                <i class="ph-bold ph-map-pin"></i>
+                                <div>
+                                    <small>Sede Operativa</small>
+                                    <strong>Taller Centro (Piso 2)</strong>
+                                </div>
+                            </div>
+                            <div class="spec-box">
+                                <i class="ph-bold ph-warning-circle"></i>
+                                <div>
+                                    <small>Condición Clave</small>
+                                    <strong>Uso de horno (+18)</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="price-tag">S/ 65 <small>Material incluido</small></div>
+                        <!-- FUNCIONALIDAD 1.3: RESUMEN VISUAL EN 1 CLIC (MODAL SIN TEXTO DENSO) -->
+                        <div class="card-actions-group">
+                            <button class="btn btn-outline-sm open-rules-modal" data-activity="ceramica" title="Ver reglas visuales">
+                                <i class="ph-bold ph-list-checks"></i> Reglas
+                            </button>
+                            <button class="btn btn-black select-for-booking" data-activity="ceramica">
+                                Elegir <i class="ph-bold ph-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Actividad 2: Apta para menores -->
+                <article class="exp-card" data-audience="menores" data-id="serigrafia">
+                    <div>
+                        <div class="badges-row">
+                            <span class="badge badge-accent-white"><i class="ph-bold ph-smiley"></i> Apto Menores (+8)</span>
+                            <span class="badge badge-time"><i class="ph-fill ph-check-circle"></i> Sede Confirmada</span>
+                        </div>
+
+                        <h3>Serigrafía Urbana en Tote Bag</h3>
+
+                        <div class="visual-specs-grid">
+                            <div class="spec-box">
+                                <i class="ph-bold ph-clock"></i>
+                                <div>
+                                    <small>Horario y Duración</small>
+                                    <strong>Sáb 11:00 · 60 min</strong>
+                                </div>
+                            </div>
+                            <div class="spec-box">
+                                <i class="ph-bold ph-users"></i>
+                                <div>
+                                    <small>Cupos en vivo</small>
+                                    <strong>7 de 15 libres</strong>
+                                </div>
+                            </div>
+                            <div class="spec-box">
+                                <i class="ph-bold ph-map-pin"></i>
+                                <div>
+                                    <small>Sede Operativa</small>
+                                    <strong>Casa Miraflores</strong>
+                                </div>
+                            </div>
+                            <div class="spec-box">
+                                <i class="ph-bold ph-shield-check"></i>
+                                <div>
+                                    <small>Condición Clave</small>
+                                    <strong>Menores con tutor</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="price-tag">S/ 55 <small>Te llevas tu bolsa</small></div>
+                        <div class="card-actions-group">
+                            <button class="btn btn-outline-sm open-rules-modal" data-activity="serigrafia">
+                                <i class="ph-bold ph-list-checks"></i> Reglas
+                            </button>
+                            <button class="btn btn-black select-for-booking" data-activity="serigrafia">
+                                Elegir <i class="ph-bold ph-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Actividad 3: Con cambio operativo -->
+                <article class="exp-card" data-audience="menores" data-id="percusion">
+                    <div>
+                        <div class="badges-row">
+                            <span class="badge badge-accent-white"><i class="ph-bold ph-smiley"></i> Todo Público (+6)</span>
+                            <span class="badge badge-warning"><i class="ph-bold ph-arrows-clockwise"></i> Horario Modificado</span>
+                        </div>
+
+                        <h3>Ensamble de Cajón Afroperuano</h3>
+
+                        <div class="visual-specs-grid">
+                            <div class="spec-box">
+                                <i class="ph-bold ph-clock"></i>
+                                <div>
+                                    <small>Nuevo Horario</small>
+                                    <strong>Sáb 19:00 · 55 min</strong>
+                                </div>
+                            </div>
+                            <div class="spec-box">
+                                <i class="ph-bold ph-users"></i>
+                                <div>
+                                    <small>Cupos en vivo</small>
+                                    <strong>5 de 20 libres</strong>
+                                </div>
+                            </div>
+                            <div class="spec-box">
+                                <i class="ph-bold ph-map-pin"></i>
+                                <div>
+                                    <small>Sede Operativa</small>
+                                    <strong>CC Barranco (Sala B)</strong>
+                                </div>
+                            </div>
+                            <div class="spec-box">
+                                <i class="ph-bold ph-clock-afternoon"></i>
+                                <div>
+                                    <small>Tolerancia ingreso</small>
+                                    <strong>Máx. 10 min tarde</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="price-tag">S/ 45 <small>Instrumento en sala</small></div>
+                        <div class="card-actions-group">
+                            <button class="btn btn-outline-sm open-rules-modal" data-activity="percusion">
+                                <i class="ph-bold ph-list-checks"></i> Reglas
+                            </button>
+                            <button class="btn btn-black select-for-booking" data-activity="percusion">
+                                Elegir <i class="ph-bold ph-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         PANTALLA 2: PERSONAS CON POCO TIEMPO (1 HORA LIBRE TRAS EL TRABAJO)
+         (Evita llegar a la sede y descubrir que la sesión ya empezó)
+    ========================================= -->
+    <section class="section-padding section-explorer" id="pantalla-2">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-dark"><i class="ph-bold ph-timer"></i> Pantalla 2 · Para Agendas Ajustadas</span>
+                <h2>¿Solo tienes 1 hora libre después del trabajo?</h2>
+                <p>Calcula si llegas a tiempo antes de moverte. Filtramos sesiones de máximo 60 minutos y verificamos tu hora de llegada real.</p>
+            </div>
+
+            <!-- PANEL INTERACTIVO PARA PERSONAS CON POCO TIEMPO -->
+            <div class="time-planner-panel">
+                
+                <!-- FUNCIONALIDAD 2.1: CALCULADORA DE LLEGADA EN TIEMPO REAL -->
+                <div class="planner-box">
+                    <div class="planner-box-header">
+                        <i class="ph-bold ph-person-simple-walk"></i>
+                        <div>
+                            <h3>1. Simulador: ¿Llego antes de que cierre el ingreso?</h3>
+                            <p>Ingresa a qué hora sales del trabajo y cuánto demora tu traslado.</p>
+                        </div>
+                    </div>
+
+                    <div class="calculator-inputs">
+                        <div class="calc-field">
+                            <label for="exitTime">Hora que sales:</label>
+                            <input type="time" id="exitTime" value="18:00" class="form-control-light">
+                        </div>
+                        <div class="calc-field">
+                            <label for="travelMinutes">Tiempo de viaje:</label>
+                            <select id="travelMinutes" class="form-control-light">
+                                <option value="15">15 min (cerca)</option>
+                                <option value="25" selected>25 min (tráfico moderado)</option>
+                                <option value="40">40 min (distancia media)</option>
+                            </select>
+                        </div>
+                        <div class="calc-field">
+                            <label for="freeWindow">Tiempo libre total:</label>
+                            <select id="freeWindow" class="form-control-light">
+                                <option value="60" selected>60 minutos</option>
+                                <option value="90">90 minutos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="calc-result-banner" id="calcResultBanner">
+                        <i class="ph-fill ph-check-circle"></i>
+                        <span id="calcResultText">Llegas a las <strong>18:25</strong>. ¡Alcanzas perfecto la sesión de las 18:30 (Tolerancia hasta 18:40)!</span>
+                    </div>
+                </div>
+
+                <!-- FUNCIONALIDAD 2.2: FILTRO DE SESIONES EXPRESS (<= 60 MIN) Y SALIDA PUNTUAL -->
+                <div class="express-sessions-list">
+                    <div class="express-list-header">
+                        <h3>2. Sesiones After-Office (Duración ≤ 60 min · Salida puntual)</h3>
+                        <span class="badge badge-accent-white"><i class="ph-bold ph-lightning"></i> Sin retrasos</span>
+                    </div>
+
+                    <!-- Sesión Express 1 -->
+                    <div class="express-item" data-start="18:30" data-tolerance="10" data-duration="50">
+                        <div class="express-time-col">
+                            <span class="start-hour">18:30 hrs</span>
+                            <span class="duration-pill">Dura 50 min</span>
+                        </div>
+                        <div class="express-info-col">
+                            <h4>Acuarela Rápida Post-Oficina <span class="status-badge-live" id="status-1830">A tiempo</span></h4>
+                            <p><i class="ph-bold ph-map-pin"></i> Sede Miraflores · Cierre de puerta: <strong>18:40 hrs</strong> · Cupos: <strong>4 libres</strong></p>
+                        </div>
+                        <div class="express-action-col">
+                            <!-- FUNCIONALIDAD 2.3: RESERVA EXPRESS CON RECORDATORIO DE SALIDA -->
+                            <button class="btn btn-black btn-sm quick-express-btn" data-activity="acuarela" data-alert="17:55">
+                                <i class="ph-bold ph-bell-ringing"></i> Reservar + Alerta
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sesión Express 2 -->
+                    <div class="express-item" data-start="19:15" data-tolerance="10" data-duration="55">
+                        <div class="express-time-col">
+                            <span class="start-hour">19:15 hrs</span>
+                            <span class="duration-pill">Dura 55 min</span>
+                        </div>
+                        <div class="express-info-col">
+                            <h4>Modelado en Arcilla Fría <span class="status-badge-live" id="status-1915">A tiempo</span></h4>
+                            <p><i class="ph-bold ph-map-pin"></i> Sede Centro · Cierre de puerta: <strong>19:25 hrs</strong> · Cupos: <strong>6 libres</strong></p>
+                        </div>
+                        <div class="express-action-col">
+                            <button class="btn btn-black btn-sm quick-express-btn" data-activity="arcilla" data-alert="18:40">
+                                <i class="ph-bold ph-bell-ringing"></i> Reservar + Alerta
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         PANTALLA 3: INCOMODIDAD CON FORMULARIOS ANTES DE CONOCER CONDICIONES
+         (Primero muestra todas las condiciones; luego habilita el formulario mínimo)
+    ========================================= -->
+    <section class="section-padding trust-section" id="pantalla-3">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-accent-white"><i class="ph-fill ph-shield-check"></i> Pantalla 3 · Transparencia Antes de Pedir Datos</span>
+                <h2>Conoce todas las condiciones antes de darnos un solo dato</h2>
+                <p>No te pediremos información personal a ciegas. Revisa primero las reglas exactas de la actividad elegida y desbloquea el registro solo si estás de acuerdo.</p>
+            </div>
+
+            <div class="trust-wrapper">
+                
+                <!-- FUNCIONALIDAD 3.1: PANEL DE CONDICIONES PREVIAS OBLIGATORIAS (LECTURA ANTES DEL FORMULARIO) -->
+                <div class="conditions-preview-card">
+                    <div class="preview-top">
+                        <span class="step-tag">PASO 1 DE 2 · REVISIÓN TRANSPARENTE</span>
+                        <select id="previewActivitySelector" class="form-control-light select-compact">
+                            <option value="ceramica">Cerámica al Torno (+18 · 90 min · S/ 65)</option>
+                            <option value="serigrafia">Serigrafía Urbana (+8 · 60 min · S/ 55)</option>
+                            <option value="percusion">Ensamble Cajón (+6 · 55 min · S/ 45)</option>
+                            <option value="acuarela">Acuarela Post-Oficina (+16 · 50 min · S/ 40)</option>
+                            <option value="arcilla">Modelado Arcilla Fría (+14 · 55 min · S/ 45)</option>
+                        </select>
+                    </div>
+
+                    <h3 id="prevTitle">Cerámica al Torno y Esmaltado</h3>
+
+                    <div class="conditions-checklist" id="conditionsList">
+                        <div class="cond-row">
+                            <i class="ph-bold ph-user-check"></i>
+                            <div>
+                                <strong>Edad y Requisitos de Ingreso:</strong>
+                                <span id="prevAge">Exclusivo mayores de 18 años por uso de torno eléctrico y horno.</span>
+                            </div>
+                        </div>
+                        <div class="cond-row">
+                            <i class="ph-bold ph-clock-countdown"></i>
+                            <div>
+                                <strong>Puntualidad y Reprogramación:</strong>
+                                <span id="prevSchedule">Sábado 16:00 hrs (90 min). Tolerancia máxima de ingreso: 10 minutos.</span>
+                            </div>
+                        </div>
+                        <div class="cond-row">
+                            <i class="ph-bold ph-buildings"></i>
+                            <div>
+                                <strong>Política de Cambios en Sede:</strong>
+                                <span id="prevVenue">Sede Centro. Si hay ajuste operativo, te avisamos 3h antes con opción de reembolso total.</span>
+                            </div>
+                        </div>
+                        <div class="cond-row">
+                            <i class="ph-bold ph-wallet"></i>
+                            <div>
+                                <strong>Pago y Cancelación:</strong>
+                                <span id="prevPayment">S/ 65 (incluye arcilla y horneado). No pagas nada en este formulario; cancelas gratis hasta 4h antes.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FUNCIONALIDAD 3.2: DESBLOQUEO PROGRESIVO DEL FORMULARIO -->
+                    <div class="consent-unlock-box">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="acceptConditionsCheck">
+                            <span>He leído las condiciones de edad, horario y sede, y deseo habilitar el formulario.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- FORMULARIO EN NEGRO (BLOQUEADO HASTA REVISAR CONDICIONES) -->
+                <div class="secure-form-card locked" id="secureFormCard">
+                    <div class="form-security-header">
+                        <span class="ssl-indicator">
+                            <i class="ph-fill ph-lock-key" id="formLockIcon"></i> <span id="formLockStatus">Formulario Bloqueado (Revisa el Paso 1)</span>
+                        </span>
+                        <span class="step-indicator">PASO 2 DE 2</span>
+                    </div>
+
+                    <!-- Overlay visual mientras no se aceptan condiciones -->
+                    <div class="lock-notice" id="lockNotice">
+                        <i class="ph-duotone ph-shield-warning"></i>
+                        <p>Por tu seguridad, no solicitamos datos personales hasta que marques la casilla de condiciones a la izquierda.</p>
+                    </div>
+
+                    <form id="bookingForm">
+                        <!-- FUNCIONALIDAD 3.3: CAMPOS CON JUSTIFICACIÓN DE PRIVACIDAD ("¿PARA QUÉ LO PEDIMOS?") -->
+                        <div class="form-group">
+                            <label for="userName">
+                                Nombre o Alias
+                                <span class="why-tooltip" title="No pedimos apellidos ni DNI; solo cómo llamarte en lista.">
+                                    <i class="ph-bold ph-question"></i> ¿Para qué?
+                                </span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="ph-bold ph-user"></i>
+                                <input type="text" id="userName" class="form-control" placeholder="Ej. Camila" disabled required>
+                            </div>
+                            <small class="field-purpose">Uso único: identificarte en la puerta de la sede (no pedimos DNI).</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userContact">
+                                WhatsApp o Correo de aviso
+                                <span class="why-tooltip" title="Solo para enviarte tu pase y avisarte si la sede cambia de horario.">
+                                    <i class="ph-bold ph-question"></i> ¿Para qué?
+                                </span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="ph-bold ph-chat-circle-text"></i>
+                                <input type="text" id="userContact" class="form-control" placeholder="Ej. 987 654 321 o camila@correo.com" disabled required>
+                            </div>
+                            <small class="field-purpose">Uso único: enviarte tu pase y alertas operativas de sede. Cero publicidad.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userAgeConfirm">
+                                Confirmación de edad del asistente
+                                <span class="why-tooltip" title="Validamos que cumplas la edad mínima de la actividad elegida.">
+                                    <i class="ph-bold ph-question"></i> ¿Para qué?
+                                </span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="ph-bold ph-identification-badge"></i>
+                                <select id="userAgeConfirm" class="form-control" disabled required>
+                                    <option value="adulto">Soy mayor de 18 años</option>
+                                    <option value="menor-tutor">Asisto con menor de edad (soy tutor)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-form-submit" id="submitBookingBtn" disabled>
+                            <i class="ph-bold ph-check-circle"></i> Confirmar Reserva Transparente
+                        </button>
+                    </form>
+
+                    <!-- Estado de confirmación -->
+                    <div class="success-state" id="successState">
+                        <i class="ph-fill ph-seal-check"></i>
+                        <h3>¡Cupo reservado con éxito!</h3>
+                        <p class="success-text" id="successMessage"></p>
+                        <button class="btn btn-alt-outline" id="resetFormBtn">Hacer otra reserva</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         MODAL DE REGLAS VISUALES (FUNCIONALIDAD 1.3)
+    ========================================= -->
+    <div class="modal-backdrop" id="rulesModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalTitle">Ficha Visual Rápida</h3>
+                <button class="modal-close" id="closeModalBtn"><i class="ph-bold ph-x"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Se llena dinámicamente con iconos -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-black" id="modalChooseBtn" style="width: 100%;">
+                    Ir a condiciones y reservar <i class="ph-bold ph-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+    <footer>
+        <div class="container">
+            <p><strong>Cultura a Mano</strong> — Red de Experiencias Culturales y Formación Artística</p>
+            <p class="footer-note">Paleta 60% Beige · 30% Negro · 10% Blanco | Diseño centrado en claridad operativa, tiempo y privacidad.</p>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         JAVASCRIPT DE FUNCIONALIDADES POR SEGMENTO
+    ========================================= -->
+    <script>
+        // Base de datos estructurada de actividades (cupos, horarios, duración, edad, sede)
+        const activitiesData = {
+            ceramica: {
+                title: "Cerámica al Torno y Esmaltado",
+                ageRule: "Exclusivo mayores de 18 años (uso de torno eléctrico y horno a alta temperatura).",
+                schedule: "Sábado 16:00 hrs · Duración: 90 min · Tolerancia de ingreso: 10 min.",
+                venue: "Sede Centro (Taller Piso 2). Operando con normalidad.",
+                payment: "S/ 65 (incluye arcilla, herramientas y horneado). Sin pago adelantado aquí.",
+                allowsMinors: false,
+                spots: "3 de 12 cupos disponibles"
+            },
+            serigrafia: {
+                title: "Serigrafía Urbana en Tote Bag",
+                ageRule: "Apto para menores desde 8 años acompañados de un adulto responsable.",
+                schedule: "Sábado 11:00 hrs · Duración: 60 min · Tolerancia de ingreso: 10 min.",
+                venue: "Sede Casa Gráfica Miraflores. Operando con normalidad.",
+                payment: "S/ 55 (incluye bolsa de algodón y tintas al agua). Sin pago adelantado aquí.",
+                allowsMinors: true,
+                spots: "7 de 15 cupos disponibles"
+            },
+            percusion: {
+                title: "Ensamble de Cajón Afroperuano",
+                ageRule: "Todo público desde 6 años. Ideal para asistir en familia.",
+                schedule: "Sábado 19:00 hrs (Horario modificado) · Duración: 55 min.",
+                venue: "Sede CC Barranco (Sala B). Reprogramado por mantenimiento operativo.",
+                payment: "S/ 45 (incluye cajón en sala). Cancelación gratuita hasta 4h antes.",
+                allowsMinors: true,
+                spots: "5 de 20 cupos disponibles"
+            },
+            acuarela: {
+                title: "Acuarela Rápida Post-Oficina",
+                ageRule: "Mayores de 16 años (menores de 18 con autorización simple).",
+                schedule: "Lunes a Viernes 18:30 hrs · Duración exacta: 50 min (salida puntual 19:20).",
+                venue: "Sede Miraflores (a 3 cuadras de Av. Larco). Cierre de puerta: 18:40 hrs.",
+                payment: "S/ 40 (incluye papel algodón y acuarelas). Sin pago adelantado aquí.",
+                allowsMinors: false,
+                spots: "4 de 10 cupos disponibles"
+            },
+            arcilla: {
+                title: "Modelado en Arcilla Fría",
+                ageRule: "Mayores de 14 años.",
+                schedule: "Lunes a Viernes 19:15 hrs · Duración exacta: 55 min (salida puntual 20:10).",
+                venue: "Sede Centro Histórico. Cierre de puerta: 19:25 hrs.",
+                payment: "S/ 45 (incluye arcilla polimérica y barniz). Sin pago adelantado aquí.",
+                allowsMinors: true,
+                spots: "6 de 12 cupos disponibles"
+            }
+        };
+
+        // Menú móvil y cierre de banner operativo
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+        document.getElementById('closeBanner').addEventListener('click', () => {
+            document.getElementById('opBanner').style.display = 'none';
+        });
+
+        // ========================================================
+        // PANTALLA 1: FILTRO ANTI-SORPRESAS Y MODAL VISUAL
+        // ========================================================
+        const audienceChips = document.querySelectorAll('.filter-chip');
+        const screen1Cards = document.querySelectorAll('#screen1Grid .exp-card');
+
+        audienceChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                audienceChips.forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                const filter = chip.getAttribute('data-audience');
+
+                screen1Cards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-audience') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Modal de Reglas Visuales (1 clic)
+        const rulesModal = document.getElementById('rulesModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const modalChooseBtn = document.getElementById('modalChooseBtn');
+        let currentModalActivity = 'ceramica';
+
+        document.querySelectorAll('.open-rules-modal').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const key = btn.getAttribute('data-activity');
+                currentModalActivity = key;
+                const data = activitiesData[key];
+
+                modalTitle.textContent = data.title;
+                modalBody.innerHTML = `
+                    <div class="modal-rule-item"><i class="ph-bold ph-user-check"></i><div><strong>Edad:</strong> ${data.ageRule}</div></div>
+                    <div class="modal-rule-item"><i class="ph-bold ph-clock"></i><div><strong>Horario:</strong> ${data.schedule}</div></div>
+                    <div class="modal-rule-item"><i class="ph-bold ph-map-pin"></i><div><strong>Sede:</strong> ${data.venue}</div></div>
+                    <div class="modal-rule-item"><i class="ph-bold ph-users"></i><div><strong>Disponibilidad:</strong> ${data.spots}</div></div>
+                `;
+                rulesModal.classList.add('open');
+            });
+        });
+
+        document.getElementById('closeModalBtn').addEventListener('click', () => {
+            rulesModal.classList.remove('open');
+        });
+
+        modalChooseBtn.addEventListener('click', () => {
+            rulesModal.classList.remove('open');
+            loadActivityIntoScreen3(currentModalActivity);
+        });
+
+        // ========================================================
+        // PANTALLA 2: SIMULADOR DE LLEGADA PARA POCO TIEMPO
+        // ========================================================
+        const exitTimeInput = document.getElementById('exitTime');
+        const travelSelect = document.getElementById('travelMinutes');
+        const calcResultText = document.getElementById('calcResultText');
+
+        function calculateArrival() {
+            const [hours, mins] = exitTimeInput.value.split(':').map(Number);
+            const travel = parseInt(travelSelect.value, 10);
+            const arrivalTotalMins = hours * 60 + mins + travel;
+
+            const arrH = String(Math.floor(arrivalTotalMins / 60) % 24).padStart(2, '0');
+            const arrM = String(arrivalTotalMins % 60).padStart(2, '0');
+            const arrivalFormatted = `${arrH}:${arrM}`;
+
+            // Evaluar sesiones express (18:30 = 1110 min con tolerancia 10 -> 1120; 19:15 = 1155 min -> 1165)
+            const status1830 = document.getElementById('status-1830');
+            const status1915 = document.getElementById('status-1915');
+
+            let message = `Llegas a las <strong>${arrivalFormatted} hrs</strong>. `;
+
+            if (arrivalTotalMins <= 1120) {
+                status1830.textContent = "Llegas a tiempo";
+                status1830.className = "status-badge-live ok";
+                message += `Alcanzas la sesión de las <strong>18:30</strong> (cierre de puerta 18:40).`;
+            } else {
+                status1830.textContent = "Ya inició";
+                status1830.className = "status-badge-live late";
+                if (arrivalTotalMins <= 1165) {
+                    message += `La de 18:30 ya cerró ingreso, pero llegas perfecto a la de <strong>19:15 hrs</strong>.`;
+                } else {
+                    message += `Ambas sesiones ya cerraron ingreso. Te sugerimos horarios de fin de semana.`;
+                }
+            }
+
+            if (arrivalTotalMins <= 1165) {
+                status1915.textContent = "Llegas a tiempo";
+                status1915.className = "status-badge-live ok";
+            } else {
+                status1915.textContent = "Ya inició";
+                status1915.className = "status-badge-live late";
+            }
+
+            calcResultText.innerHTML = message;
+        }
+
+        exitTimeInput.addEventListener('change', calculateArrival);
+        travelSelect.addEventListener('change', calculateArrival);
+
+        // ========================================================
+        // PANTALLA 3: REVISIÓN DE CONDICIONES + DESBLOQUEO DE FORMULARIO
+        // ========================================================
+        const previewSelector = document.getElementById('previewActivitySelector');
+        const acceptCheck = document.getElementById('acceptConditionsCheck');
+        const secureFormCard = document.getElementById('secureFormCard');
+        const lockNotice = document.getElementById('lockNotice');
+        const formLockIcon = document.getElementById('formLockIcon');
+        const formLockStatus = document.getElementById('formLockStatus');
+        const formInputs = document.querySelectorAll('#bookingForm input, #bookingForm select, #bookingForm button');
+
+        function updateConditionsPreview(key) {
+            const data = activitiesData[key];
+            document.getElementById('prevTitle').textContent = data.title;
+            document.getElementById('prevAge').textContent = data.ageRule;
+            document.getElementById('prevSchedule').textContent = data.schedule;
+            document.getElementById('prevVenue').textContent = data.venue;
+            document.getElementById('prevPayment').textContent = data.payment;
+
+            // Reiniciar bloqueo cada vez que cambia de actividad para asegurar lectura
+            acceptCheck.checked = false;
+            toggleFormLock(false);
+        }
+
+        function toggleFormLock(isUnlocked) {
+            formInputs.forEach(el => el.disabled = !isUnlocked);
+            if (isUnlocked) {
+                secureFormCard.classList.remove('locked');
+                lockNotice.style.display = 'none';
+                formLockIcon.className = 'ph-fill ph-lock-open';
+                formLockStatus.textContent = 'Formulario Habilitado · Conexión Segura';
+            } else {
+                secureFormCard.classList.add('locked');
+                lockNotice.style.display = 'flex';
+                formLockIcon.className = 'ph-fill ph-lock-key';
+                formLockStatus.textContent = 'Formulario Bloqueado (Revisa el Paso 1)';
+            }
+        }
+
+        function loadActivityIntoScreen3(key) {
+            previewSelector.value = key;
+            updateConditionsPreview(key);
+            document.getElementById('pantalla-3').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        previewSelector.addEventListener('change', (e) => updateConditionsPreview(e.target.value));
+        acceptCheck.addEventListener('change', (e) => toggleFormLock(e.target.checked));
+
+        // Conectar botones de Pantalla 1 y Pantalla 2 con Pantalla 3
+        document.querySelectorAll('.select-for-booking, .quick-express-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const key = btn.getAttribute('data-activity');
+                loadActivityIntoScreen3(key);
+            });
+        });
+
+        // Envío de formulario transparente
+        const bookingForm = document.getElementById('bookingForm');
+        const successState = document.getElementById('successState');
+        const successMessage = document.getElementById('successMessage');
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const key = previewSelector.value;
+            const data = activitiesData[key];
+            const name = document.getElementById('userName').value;
+            const contact = document.getElementById('userContact').value;
+            const ageOption = document.getElementById('userAgeConfirm').value;
+
+            if (!data.allowsMinors && ageOption === 'menor-tutor') {
+                alert("Esta actividad es exclusiva para mayores de 18 años. Por favor elige una sesión apta para menores en la Pantalla 1.");
+                return;
+            }
+
+            bookingForm.style.display = 'none';
+            successState.style.display = 'block';
+            successMessage.innerHTML = `Listo, <strong>${name}</strong>. Apartamos tu cupo en <strong>${data.title}</strong> (${data.schedule}). Te enviaremos tu pase y alertas operativas de sede a <strong>${contact}</strong>.`;
+        });
+
+        document.getElementById('resetFormBtn').addEventListener('click', () => {
+            bookingForm.reset();
+            bookingForm.style.display = 'block';
+            successState.style.display = 'none';
+            acceptCheck.checked = false;
+            toggleFormLock(false);
+        });
+    </script>
+</body>
+</html>
